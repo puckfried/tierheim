@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tierheim Glückspfote - CSS Flexbox Übung</title>
+    <style>
+        /* --- ALLGEMEINES DESIGN (Kein Flexbox) --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fdfbf7;
+            color: #333;
+        }
+        h1, h2, h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        p {
+            line-height: 1.5;
+        }
+        a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        a:hover {
+            color: #e67e22;
+        }
+
+        /* --- 1. HEADER (Flexbox für Navigation & Logo) --- */
+        header {
+            background-color: #e8dcc4;
+            padding: 15px 40px;
+            
+            /* FLEXBOX START */
+            display: flex;
+            justify-content: space-between; /* Schiebt Logo nach links, Nav nach rechts */
+            align-items: center; /* Zentriert alles auf einer horizontalen Linie */
+            /* FLEXBOX ENDE */
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            
+            /* FLEXBOX START (Für die Links nebeneinander) */
+            display: flex;
+            gap: 20px; /* Erzeugt Abstand zwischen den Links */
+            /* FLEXBOX ENDE */
+        }
+
+        /* --- 2. HAUPTBEREICH / HERO (Flexbox für Zentrierung) --- */
+        .hero {
+            padding: 60px 20px;
+            background-color: #fdfbf7;
+            
+            /* FLEXBOX START */
+            display: flex;
+            flex-direction: column; /* Setzt Elemente untereinander */
+            align-items: center; /* Zentriert die Elemente horizontal */
+            /* justify-content wird hier nicht zwingend gebraucht, da die Höhe durch den Inhalt bestimmt wird */
+            /* FLEXBOX ENDE */
+            
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- 3. KARTEN-RASTER (Flexbox für die 3 Boxen) --- */
+        .karten-bereich {
+            padding: 40px 20px;
+            
+            /* FLEXBOX START */
+            display: flex;
+            justify-content: center; /* Zentriert die Boxen in der Mitte des Bildschirms */
+            gap: 30px; /* Abstand zwischen den Boxen */
+            flex-wrap: wrap; /* WICHTIG: Lässt die Boxen bei kleinen Bildschirmen umbrechen */
+            /* FLEXBOX ENDE */
+        }
+
+        /* Design der einzelnen Boxen (ohne Flex-Kind-Eigenschaften!) */
+        .karte {
+            background-color: white;
+            width: 300px; /* Feste Breite für Einfachheit */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* --- 4. FOOTER (Flexbox für simple Zentrierung) --- */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            
+            /* FLEXBOX START */
+            display: flex;
+            justify-content: center;
+            /* FLEXBOX ENDE */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>🐾 Tierheim Glückspfote</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Startseite</a></li>
+                <li><a href="#">Unsere Tiere</a></li>
+                <li><a href="#">Spenden</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Willkommen im Tierheim Glückspfote</h1>
+        <p>Wir geben Tieren in Not ein vorübergehendes Zuhause und suchen liebevolle Menschen wie dich.</p>
+    </section>
+
+    <section class="karten-bereich">
+        <div class="karte">
+            <h3>🐶 Hunde</h3>
+            <p>Vom verspielten Welpen bis zum treuen Senior. Unsere Hunde warten auf einen neuen besten Freund zum Spazierengehen und Kuscheln.</p>
+        </div>
+        
+        <div class="karte">
+            <h3>🐱 Katzen</h3>
+            <p>Egal ob Freigänger oder verschmuste Wohnungskatze. Entdecke unsere schnurrenden Samtpfoten, die ein Sofa suchen.</p>
+        </div>
+        
+        <div class="karte">
+            <h3>🐰 Kleintiere</h3>
+            <p>Kaninchen, Meerschweinchen und Hamster. Auch unsere kleinsten Bewohner freuen sich über ein artgerechtes, neues Gehege.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Tierheim Glückspfote - CSS Flexbox Übung</p>
+    </footer>
+
+</body>
+</html>
